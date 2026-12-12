@@ -1977,7 +1977,7 @@ static const struct net_device_ops ieee80211_monitorif_ops = {
 	.ndo_do_ioctl = ieee80211_netdev_ioctrl,
 #endif
 };
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 20, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 9))
 static void ieee80211_if_free(struct net_device *dev)
 {
         free_percpu(dev->tstats);
@@ -1994,7 +1994,7 @@ static void ieee80211_if_setup(struct net_device *dev)
 	/* we will validate the address ourselves in ->open */
 	dev->validate_addr = NULL;
 #endif
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 20, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 9))
 	dev->needs_free_netdev = true;
     dev->priv_destructor = ieee80211_if_free;
 #else
